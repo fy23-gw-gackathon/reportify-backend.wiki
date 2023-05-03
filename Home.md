@@ -1,5 +1,7 @@
 Reportify の Wiki へようこそ！
 
+この Wiki は開発用向けに開発ルール、設計、技術構成についてまとめたものです。
+
 ## 開発者向け
 
 まずは [PRD](https://github.com/fy23-gw-gackathon/tema-a/wiki/PRD) を熟読し、本プロダクトの目的を確認してください。
