@@ -2,7 +2,7 @@
 
 git git の meta meta にするための Tips をまとめました。
 
-## 便利なコマンドリスト
+## Tips
 
 ### 作業ブランチに最新の develop の内容を取り込む
 
