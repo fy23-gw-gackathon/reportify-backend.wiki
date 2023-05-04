@@ -407,10 +407,18 @@ components:
           x-stoplight:
             id: 24sycm5c9zyxx
           description: メールアドレス
+        organizations:
+          type: array
+          x-stoplight:
+            id: xp4htlpjwjrz7
+          description: 所属する組織リスト
+          items:
+            $ref: '#/components/schemas/UserOrganization'
       required:
         - id
         - name
         - email
+        - organizations
     OrganizationsResponse:
       title: OrganizationsResponse
       x-stoplight:
@@ -443,4 +451,22 @@ components:
             $ref: '#/components/schemas/UserResponse'
       required:
         - users
+    UserOrganization:
+      title: UserOrganization
+      x-stoplight:
+        id: 0l3jajvh2p987
+      type: object
+      description: ユーザが所属する組織
+      properties:
+        id:
+          type: string
+          description: 組織ID
+        is_admin:
+          type: boolean
+          x-stoplight:
+            id: isyngs0kebmm1
+          description: ロール
+      required:
+        - id
+        - is_admin
 ```
