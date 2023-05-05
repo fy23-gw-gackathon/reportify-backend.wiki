@@ -239,13 +239,13 @@ components:
       type: object
       description: 日報リストレスポンス
       properties:
-        id:
+        reports:
           type: array
           description: 日報リスト
           items:
             $ref: '#/components/schemas/ReportResponse'
       required:
-        - id
+        - reports
     OrganizationResponse:
       title: OrganizationResponse
       x-stoplight:
