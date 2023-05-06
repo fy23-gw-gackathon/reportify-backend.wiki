@@ -208,8 +208,6 @@ paths:
           description: Unauthorized
         '403':
           description: Forbidden
-        '404':
-          description: Not Found
       tags:
         - User
   /users/me:
