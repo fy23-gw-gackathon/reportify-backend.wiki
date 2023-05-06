@@ -263,6 +263,12 @@ components:
           description: 実施したタスクリスト
           items:
             $ref: '#/components/schemas/Task'
+        userName:
+          type: string
+          description: ユーザ名
+        timestamp:
+          type: string
+          description: 投稿時間
       required:
         - id
         - userId
