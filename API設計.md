@@ -7,9 +7,9 @@ info:
   version: 1.0-SNAPSHOT
   description: ''
 servers:
-  - url: 'http://localhost:8080'
+  - url: http://localhost:8080
 paths:
-  '/organizations/{organizationCode}/reports':
+  /organizations/{organizationCode}/reports:
     get:
       summary: 日報リスト取得API
       tags:
@@ -63,7 +63,7 @@ paths:
       description: ''
       tags:
         - Report
-  '/organizations/{organizationCode}':
+  /organizations/{organizationCode}:
     get:
       summary: 組織取得API
       tags:
@@ -115,7 +115,7 @@ paths:
         description: 組織更新リクエスト
       tags:
         - Organization
-  '/organization/{organizationCode}/reports/{reportId}':
+  /organization/{organizationCode}/reports/{reportId}:
     parameters:
       - schema:
           type: string
@@ -164,7 +164,7 @@ paths:
           description: Unauthorized
       operationId: getOrganizations
       description: 自分が所属する組織のみ取得できる
-  '/organizations/{organizationCode}/users':
+  /organizations/{organizationCode}/users:
     parameters:
       - schema:
           type: string
@@ -190,6 +190,45 @@ paths:
         '404':
           description: Not Found
       operationId: geUsers
+      description: ''
+    post:
+      summary: メンバー招待API
+      description: ''
+      operationId: inviteUser
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InviteUserRequest'
+        '400':
+          description: BadRequest
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      tags:
+        - User
+  /users/me:
+    get:
+      summary: ログインユーザー取得API
+      tags:
+        - User
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserResponse'
+        '401':
+          description: Unauthorized
+        '404':
+          description: Not Found
+      operationId: getMe
       description: ''
 components:
   schemas:
@@ -469,4 +508,14 @@ components:
       required:
         - id
         - is_admin
+    InviteUserRequest:
+      title: InviteUserRequest
+      type: object
+      description: メンバー招待リクエスト
+      properties:
+        email:
+          type: string
+          description: メールアドレス
+      required:
+        - email
 ```
