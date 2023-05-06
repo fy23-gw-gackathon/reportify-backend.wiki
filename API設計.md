@@ -275,6 +275,8 @@ components:
         - body
         - reviewBody
         - tasks
+        - userName
+        - timestamp
     ReportsResponse:
       title: ReportsResponse
       x-stoplight:
