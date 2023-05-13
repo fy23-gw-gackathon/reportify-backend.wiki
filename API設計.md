@@ -63,6 +63,11 @@ paths:
       description: ''
       tags:
         - Report
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateReportRequest'
   /organizations/{organizationCode}:
     get:
       summary: 組織取得API
@@ -241,7 +246,7 @@ paths:
               $ref: '#/components/schemas/UpdateUserRoleRequest'
         description: ユーザーロール更新リクエスト
       tags:
-      - User
+        - User
       responses:
         '200':
           description: OK
@@ -260,7 +265,7 @@ paths:
       operationId: deleteUser
       description: ''
       tags:
-      - User
+        - User
       responses:
         '200':
           description: OK
@@ -311,7 +316,7 @@ paths:
           description: Not Found
       summary: バッチ処理用の日報レビューAPI
       tags:
-      - Report
+        - Report
 components:
   schemas:
     ReportResponse:
@@ -561,7 +566,7 @@ components:
             id: 0p2ypeqcn4a83
           description: 組織リスト
           items:
-            $ref: '#/components/schemas/OrganizationsResponse'
+            $ref: '#/components/schemas/OrganizationResponse'
       required:
         - organizations
     UsersResponse:
